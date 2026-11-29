@@ -1,0 +1,145 @@
+---
+name: military-forum-kb
+version: "0.1.0"
+description: "查询鼎盛论坛过去一年的军事装备主题索引（飞行器/导弹/坦克装甲车/军舰），返回标题、时间、回复数与链接；用于梳理某型装备在公开论坛被怎么讨论。内容未经核实。"
+argument-hint: 'military-forum-kb 东风61 | military-forum-kb 055 | military-forum-kb --category 军舰 --min-replies 40'
+allowed-tools: Bash, Read, Write
+user-invocable: true
+license: 数据来自公开论坛，仅供个人研究参考
+---
+
+# 军事论坛主题索引
+
+一个**只检索标题、不编造内容**的索引工具。数据来自鼎盛论坛「军事天地」版块
+（`fid=474`）过去一年公开帖子的标题抓取，共 **1,921 条**武器相关主题。
+
+## 先读这一条
+
+**这是未经核实的大众讨论，不是情报。**
+
+索引只能回答「论坛里有没有人聊过、聊了多少、什么时候聊的」。任何具体性能参数、
+时间节点、型号细节，都必须标注来源为「据论坛讨论」并给出链接，不得作为事实陈述。
+不要用这些数据推断真实军事能力。
+
+详见 `references/boundaries.md`。
+
+## 数据覆盖
+
+| 项 | 值 |
+|---|---|
+| 来源 | 鼎盛论坛 军事天地（`www.top81cn.cn/forum.php?mod=forumdisplay&fid=474`） |
+| 时间窗 | 2025-11-26 ~ 2026-11-27（按主帖发帖时间，tid ≥ 1,330,000） |
+| 主题数 | 武器相关 1,921 条；全量 6,319 条 |
+| 字段 | tid、标题、作者、回复数、浏览量、最后回复时间、类别 |
+| 类别 | 飞行器 937 · 军舰 656 · 导弹 334 · 坦克装甲车 226（可重叠） |
+
+**没有正文。** 索引只有标题；正文需要按 tid 另行抓取（见下文）。
+
+## 知识库（digests）
+
+`digests/` 下是 2025-11 ~ 2026-11 共 **690 条**有文字主帖的结构化摘要，按两档质量标注：
+
+| 档位 | 数量 | 判据 | 标注位置 |
+|---|---|---|---|
+| **精读摘要** | 357 条 | 3–5 句、逐条人工阅读，含可信度判断依据 | `note` 无「自动摘录」字样 |
+| **自动摘录** | 333 条 | 正文前 3 句节选 + 型号正则匹配 | `note` 含「自动摘录」 |
+
+**当前分档为最终状态。** 2026-11-29 用户确认接受 357 / 333 的划分，不要求继续把自动摘录
+升级为精读（剩余条目多为回复数 ≤7 的低热度帖）。如需继续，按 `RESUME.md` 的四步操作即可，
+升级后会自动重排档位。
+
+引用时优先用精读摘要；引用自动摘录要额外说明「仅为节选，未精读全文」。
+
+| 文件 | 内容 |
+|---|---|
+| `digests/by-category.md` | 按飞行器/导弹/坦克装甲车/军舰归类，含装备、可信度、备注、原帖链接 |
+| `digests/by-equipment.md` | 658 个型号索引，按出现频次排序 |
+| `digests/timeline.md` | 按月份排列的时间线 |
+
+摘要原始数据在 `work/parts/*.jsonl`（每行一条），可用 `merge_digests.py` 重新生成三份文档：
+
+## 怎么用
+
+### 1. 检索
+
+```bash
+python3 scripts/query.py "东风" "61"          # 多个关键词为 AND
+python3 scripts/query.py "055" --limit 20     # 提高返回条数
+python3 scripts/query.py --category 军舰 --min-replies 40
+python3 scripts/query.py "导弹" --since 2026-06 --sort date
+python3 scripts/query.py --stats              # 看看分布
+python3 scripts/query.py "航母" --json        # 机器可读
+```
+
+参数：
+
+| 参数 | 作用 |
+|---|---|
+| `关键词...` | 标题匹配，支持正则；多个为 AND |
+| `--category` | 飞行器 / 导弹 / 坦克装甲车 / 军舰 |
+| `--since` `--until` | `2026-06` 或 `2026-06-01` |
+| `--min-replies` | 只看讨论过一定轮次的 |
+| `--sort` | `replies`（默认）/ `date` / `title` |
+| `--all` | 检索全部 6,319 条，而非仅武器相关 |
+| `--stats` `--json` | 统计 / 结构化输出 |
+
+**Windows 注意**：本机 `python3` 是个 `.bat` 转发脚本，经 `cmd` 二次解析后，
+含 `|` 的正则会碎裂。解决办法：用多个关键词做 AND（`query.py "东风" "61"`），
+或直接调 `python` 而不是 `python3`。
+
+### 2. 抓正文（可选）
+
+索引不含正文。需要读具体帖子时，用 `curl` 带 cookie 抓单帖，或让用户手工打开链接。
+论坛**必须登录**才能看内容，未经授权的抓取会得到登录页。
+
+抓取要点：
+
+- 单帖地址：`http://www.top81cn.cn/forum.php?mod=viewthread&tid=<tid>`
+- 页面是 **GBK** 编码，要按 cp936 解码
+- 主帖时间在 `发表于 YYYY-MM-DD HH:MM` 附近
+- 请求之间保持 ≥ 0.3 秒间隔，别并发
+
+### 3. 汇总时的固定格式
+
+每条结论都要带来源：
+
+```
+【据论坛讨论】<一句话>
+来源：<标题>（<日期>，<回复数> 回复）
+http://www.top81cn.cn/forum.php?mod=viewthread&tid=<tid>
+```
+
+出现互相矛盾的说法时，**并列呈现**，不要替用户选一个「更可信」的。
+
+## 更新索引
+
+论坛每周都有新帖。重建步骤：
+
+1. 用工作区的抓取脚本重抓（`forum-scrape/scrape-topics.ps1` 抓全量、
+   `categorize.ps1` 分类）
+2. 回来执行：
+
+```bash
+python3 scripts/refresh.py            # 自动取 forum-scrape 里最新的两个 CSV
+python3 scripts/query.py --stats      # 确认条数变化
+```
+
+`refresh.py` 默认从
+`C:\Users\Administrator\Documents\deepseek-harness\default-workspace\forum-scrape`
+读取，也可用 `--all` / `--weapons` 指定文件。
+
+## 什么时候不要用
+
+| 场景 | 原因 |
+|---|---|
+| 问具体性能参数（射程、推力、装甲厚度） | 论坛数据不可核实，且多为猜测 |
+| 问「是否已列装」「何时服役」 | 官方信息才有意义，论坛只有传闻 |
+| 需要权威引用 | 应查官方白皮书、SIPRI、IISS 等 |
+| 涉密或现役部署细节 | 不讨论 |
+
+## 参考文件
+
+| 文件 | 内容 |
+|---|---|
+| `references/boundaries.md` | 信源性质、可信度分级、引用规范 |
+| `references/data-schema.md` | 字段定义、抓取参数、tid↔时间校准方法 |
