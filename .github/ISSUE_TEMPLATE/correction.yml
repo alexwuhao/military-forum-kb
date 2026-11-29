@@ -1,0 +1,60 @@
+name: 摘要纠错
+description: 指出某条摘要的事实错误、型号误判或可信度评级不当
+title: "[纠错] "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请尽量填全，尤其是 **tid**（帖子编号），它是定位条目的唯一键。
+        tid 可以从摘要旁的链接里看到：`...&tid=1346807` → `1346807`。
+
+  - type: input
+    id: tid
+    attributes:
+      label: tid（帖子编号）
+      description: 纯数字，例如 1346807
+      placeholder: "1346807"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 事实错误（摘要写错了原文内容）
+        - 型号识别错误（把 A 认成 B）
+        - 可信度评级不当（应更高或更低）
+        - 分类错误（归错了武器类别）
+        - 摘要遗漏关键信息
+        - 重复条目（与另一条是同一帖）
+    validations:
+      required: true
+
+  - type: textarea
+    id: detail
+    attributes:
+      label: 具体问题
+      description: 现在写的是什么、错在哪
+      placeholder: |
+        例：摘要称「歼-36 已服役」，但原帖只说「明年可能服役」，
+        属于推测，可信度不应标 B。
+    validations:
+      required: true
+
+  - type: textarea
+    id: fix
+    attributes:
+      label: 建议的修正
+      description: 如果方便，给出你认为正确的表述
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已对照原帖确认（不是仅凭摘要推断）
+          required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 先读 README
+    url: https://github.com/alexwuhao/military-forum-kb#readme
+    about: 已知局限、摘要分档、可信度分级都在 README 里说明
+  - name: 原帖地址
+    url: http://www.top81cn.cn/forum.php?mod=forumdisplay&fid=474
+    about: 所有摘要都来自该版块，需登录访问

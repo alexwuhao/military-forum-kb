@@ -1,0 +1,65 @@
+name: 内容移除申请
+description: 原帖作者或论坛方要求删除本仓库中的某条引用
+title: "[移除] "
+labels: ["removal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本仓库只保存帖子的**标题、摘要与链接**，不保存正文全文。
+        如你是原帖作者或论坛方，认为某条引用不当，请填写下表，核实后会删除对应条目。
+
+  - type: dropdown
+    id: identity
+    attributes:
+      label: 你的身份
+      options:
+        - 原帖作者
+        - 论坛管理方
+        - 受委托代理
+        - 其他（请在下方说明）
+    validations:
+      required: true
+
+  - type: input
+    id: tid
+    attributes:
+      label: tid（帖子编号）
+      description: 需要移除的帖子编号，纯数字
+      placeholder: "1346807"
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: 原帖链接
+      placeholder: "http://www.top81cn.cn/forum.php?mod=viewthread&tid=1346807"
+    validations:
+      required: false
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: 移除理由
+      description: 简述即可
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: 移除范围
+      description: 可多选
+      options:
+        - label: 删除摘要条目（work/parts 与 digests 中对应记录）
+        - label: 仅删除引用文字，保留标题与链接
+        - label: 同时删除 data/ 索引中的标题行
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我确认与该帖的关联真实（作者或授权方）
+          required: true
