@@ -475,7 +475,7 @@
 - 2026-10-8  [会开完了,F16到货了,外交部抗议了        台湾近日接收自美采购的两架F-16V战机，并计划年内再接收64架，外交部：中方坚决反对美国向中国台湾地区出售武器的立场是一贯、明确的](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1342997)
 - 2026-10-8  [西沙群岛中建岛命名的由来——国民革命军海军中建号大型两栖坦克登陆舰！](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1343002)
 
-## 2026-11（237 条）
+## 2026-11（252 条）
 - 2026-11-01 [摄影师眼中的歼-20：从5D3到R5 II，13年见证](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1345026)
 - 2026-11-02 [歼-20A精细化气动改进曝光，双座型兼顾无人机指挥](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1345044)
 - 2026-11-02 [伊朗军方称已购买苏-35，将在战后接收](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1345042)
@@ -696,6 +696,21 @@
 - 2026-11-3  [台湾求购新型护卫舰](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1345201)
 - 2026-11-3  [朝鲜连测战术/巡航导弹集束弹头：称可把12~13公顷目标"夷为平地"](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1345158)
 - 2026-11-3  [中国造船业拿下全球81.8%订单 产能即军舰产能](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1345221)
+- 2026-11-30 [比较中国攻击-11和美国CCA](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347181)
+- 2026-11-30 [成飞涡喷版'空中小摩托'：AEJ8动力、高速蜂群](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347193)
+- 2026-11-30 [高原无人机+120毫米超轻迫击炮的班组打法](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347192)
+- 2026-11-30 [台军无人艇设想与无直-2/旋戈-2000的反制思路](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347194)
+- 2026-11-30 [直-20F首次露出左侧机身：盖板后是25管声呐浮标发射器](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347183)
+- 2026-11-30 [J10CSE的今天和猛龙家族的明天](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347162)
+- 2026-11-30 [简单说说183珠海舰](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347208)
+- 2026-11-30 [缅甸陆军装备T-90S，孟加拉或跟进VT-4](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347170)
+- 2026-11-30 [洛马'金穹'太空拦截宣传视频](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347163)
+- 2026-11-30 [航天科技神秘远程导弹：疑为M20拉长或加助推](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347217)
+- 2026-11-30 [空警-500A雷达罩上的新变化](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347169)
+- 2026-11-30 [土库曼斯坦FK-2000至少10辆已交付](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347171)
+- 2026-11-30 [卫图显示今年共下水4艘071](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347161)
+- 2026-11-30 [芬兰公路战备跑道演习：F-18、F-35A、阵风同场起降](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347178)
+- 2026-11-30 [岳阳舰抵达埃及塞法杰港访问](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347177)
 - 2026-11-4  [攻击-21+076能提替代F-35B+美国级组合？](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1345322)
 - 2026-11-4  [印度佐拉瓦尔轻型坦克难产：防护升级与高原机动难兼顾 或推迟一两年服役](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1345231)
 - 2026-11-4  [11月6日11时许，空军八一飞行表演队6架歼-10表演机，组织飞越天津黄崖关长城](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1345317)
@@ -713,3 +728,6 @@
 - 2026-11-8  [还是实战经验出真章！————巴基斯坦空军对歼7P轻型战斗机提出改进项目：就是原来歼7M机翼外侧两个挂架要能挂载AIM9P响尾蛇空空格斗导弹能力（原来只能挂副油箱，铁炸弹，火箭发射器）使歼7P携带空空格斗空空数量增加一倍！](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1345672)
 - 2026-11-8  [AI算力尽头是电力：美国科技巨头拆波音客机发动机造发电厂](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1345589)
 - 2026-11-9  [歼-20采用野兽模式，能挂载14枚霹雳-15？](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1345710)
+
+## 2026-12（1 条）
+- 2026-12-01 [俄IL-76运来Mi-171Sh展示机，配置高得惊人](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347238)

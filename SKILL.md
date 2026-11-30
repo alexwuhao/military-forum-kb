@@ -55,6 +55,7 @@ license: 数据来自公开论坛，仅供个人研究参考
 | `digests/by-category.md` | 按飞行器/导弹/坦克装甲车/军舰归类，含装备、可信度、备注、原帖链接 |
 | `digests/by-equipment.md` | 658 个型号索引，按出现频次排序 |
 | `digests/timeline.md` | 按月份排列的时间线 |
+| `digests/daily/<日期>.md` | 每日 24 小时新增汇总（按天翻阅、含可信度与链接） |
 
 摘要原始数据在 `work/parts/*.jsonl`（每行一条），可用 `merge_digests.py` 重新生成三份文档：
 
