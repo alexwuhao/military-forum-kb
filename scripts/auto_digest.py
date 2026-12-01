@@ -11,11 +11,10 @@ import re
 import sys
 from pathlib import Path
 
+WORKSPACE = Path("/root/workspace")
 SKILL = Path(__file__).resolve().parent.parent
 PARTS = SKILL / "work" / "parts"
-SRC = Path(
-    r"C:\Users\Administrator\Documents\deepseek-harness\default-workspace\forum-scrape\bodies\threads.jsonl"
-)
+SRC = WORKSPACE / "forum-scrape" / "bodies" / "threads.jsonl"
 OUT = PARTS / "batch-auto.jsonl"
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -68,7 +67,7 @@ with SRC.open(encoding="utf-8") as fh:
         tid = str(r.get("tid", ""))
         if not tid or tid in done or tid in seen:
             continue
-        body = (r.get("body") or "").strip()
+        body = (r.get("body_md") or r.get("body") or "").strip()   # 优先用 mdclean 的干净正文
         if len(body) < 120:
             continue
         seen.add(tid)
@@ -93,10 +92,24 @@ with SRC.open(encoding="utf-8") as fh:
             }
         )
 
-rows.sort(key=lambda x: -x["replies"])
+# 累加写：保留已有条目，按 tid 去重，避免每次重跑把历史摘录冲掉
+existing: list[dict] = []
+if OUT.exists():
+    for line in OUT.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line:
+            try:
+                existing.append(json.loads(line))
+            except Exception:
+                pass
+have = {str(r.get("tid")) for r in existing}
+rows = [r for r in rows if str(r["tid"]) not in have]
+merged = existing + rows
+merged.sort(key=lambda x: -int(x.get("replies") or 0))
 with OUT.open("w", encoding="utf-8") as fh:
-    for r in rows:
+    for r in merged:
         fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+rows = rows
 
 print(f"已生成自动摘录 {len(rows)} 条 -> {OUT}")
 print("其中回复数最高的 10 条：")

@@ -26,11 +26,13 @@ try:
 except Exception:
     pass
 
+WORKSPACE = Path("/root/workspace")
+if str(WORKSPACE) not in sys.path:
+    sys.path.insert(0, str(WORKSPACE))
+
 SKILL = Path(__file__).resolve().parent.parent
 INDEX = SKILL / "data" / "topics-weapons.csv"
-DEFAULT_OUT = Path(
-    r"C:\Users\Administrator\Documents\deepseek-harness\default-workspace\forum-scrape\bodies\threads.jsonl"
-)
+DEFAULT_OUT = WORKSPACE / "forum-scrape" / "bodies" / "threads.jsonl"
 DEFAULT_JAR = Path.home() / "AppData" / "Local" / "Temp" / "top81-cookies.txt"
 BASE = "http://www.top81cn.cn"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"
@@ -41,12 +43,33 @@ BODY_RE = re.compile(r'<td class="t_f" id="postmessage_\d+">([\s\S]*?)</td>')
 LOGIN_RE = re.compile(r"member\.php\?mod=logging&amp;action=login")
 
 
-def curl_bin() -> str:
+def curl_bin() -> str | None:
     for name in ("curl", "curl.exe"):
         found = shutil.which(name)
         if found:
             return found
-    sys.exit("找不到 curl")
+    return None
+
+
+def fetch_one_mobile(tid: str) -> dict:
+    """手机版页面 + mdclean 剪枝：拿到干净正文与 markdown（无需 curl）。"""
+    import top81_fetch as T
+    d = T.fetch(tid)
+    if d.get("error"):
+        raise RuntimeError(d["error"])
+    posts = d.get("posts") or []
+    main = posts[0] if posts else {}
+    md = main.get("md") or ""
+    text = main.get("text") or ""
+    return {
+        "tid": tid,
+        "url": d.get("url", f"{BASE}/forum.php?mod=viewthread&tid={tid}"),
+        "title": d.get("title", ""),
+        "post_date": main.get("date", ""),
+        "body": text,
+        "body_md": md,
+        "chars": len(text),
+    }
 
 
 def clean(fragment: str) -> str:
@@ -140,6 +163,7 @@ def main() -> int:
     ap.add_argument("--out", default=str(DEFAULT_OUT))
     ap.add_argument("--cookie", default=str(DEFAULT_JAR))
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--days", type=int, default=0, help="只抓 lastpost 距今 N 天内的主题（周报用 7）")
     ap.add_argument("--delay", type=float, default=0.4)
     args = ap.parse_args()
 
@@ -148,6 +172,16 @@ def main() -> int:
     rows = load_index()
     seen = done_ids(out)
     todo = [r for r in rows if str(r["tid"]) not in seen]
+    if args.days:
+        import datetime as _dt
+        cut = _dt.date.today() - _dt.timedelta(days=args.days)
+        def _fresh(r):
+            m = re.match(r"(\d{4}-\d{1,2}-\d{1,2})", r.get("lastpost") or "")
+            if not m:
+                return False
+            y, mo, d = (int(x) for x in m.group(1).split("-"))
+            return _dt.date(y, mo, d) >= cut
+        todo = [r for r in todo if _fresh(r)]
     if args.limit:
         todo = todo[: args.limit]
 
@@ -158,15 +192,18 @@ def main() -> int:
 
     curl = curl_bin()
     jar = Path(args.cookie)
-    if not jar.exists():
-        sys.exit(f"Cookie 文件不存在: {jar}")
+    if curl is None:
+        print("未找到 curl，改用手机版页面 + mdclean 抓取（输出含 body_md）")
+    elif not jar.exists():
+        print(f"Cookie 文件不存在: {jar}，改用手机版抓取")
+        curl = None
 
     ok = fail = empty = 0
     with out.open("a", encoding="utf-8") as fh:
         for i, row in enumerate(todo, 1):
             tid = str(row["tid"])
             try:
-                rec = fetch_one(curl, jar, tid)
+                rec = fetch_one_mobile(tid) if curl is None else fetch_one(curl, jar, tid)
                 rec["category"] = row.get("categories", "")
                 rec["replies"] = int(row.get("replies") or 0)
                 rec["lastpost"] = row.get("lastpost", "")
