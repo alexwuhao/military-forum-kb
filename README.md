@@ -145,3 +145,8 @@ python3 scripts/query.py "航母" --json
 - **论坛内容**：版权归原帖作者与论坛所有，遵循 [NOTICE](NOTICE) 中的引用边界
 
 简单说：脚本随便用，但引用摘要时要保留原帖链接与作者信息，不得商用。
+
+## 群聊来源
+
+除论坛索引外，仓库另收一路群聊数据：鼎盛①群全量记录中涉及武器装备的 1,178 条发言（50 个型号），
+成品见 `digests/group-dingcheng1.md`，流程见 `references/group-source.md`。
