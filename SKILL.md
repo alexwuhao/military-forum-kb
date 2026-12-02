@@ -59,40 +59,42 @@ license: 数据来自公开论坛，仅供个人研究参考
 
 摘要原始数据在 `work/parts/*.jsonl`（每行一条），可用 `merge_digests.py` 重新生成三份文档：
 
-## 群聊来源：鼎盛①群
+## 群聊来源：鼎盛系军事群
 
-除了论坛帖子，本技能还收了一路**群聊数据**：鼎盛①群（500 人）全量聊天记录中
-涉及武器装备的发言，共 **1,178 条 / 50 个型号 / 126 位发言人**，
-时间跨度 2025-05 ~ 2026-12（主体是 2026 年 10–11 月）。
+除了论坛帖子，本技能还收了一路**群聊数据**：鼎盛系 6 个军事群近三年（2024-01 起）的
+聊天记录中涉及武器装备的发言，共 **5,602 条 / 50 个型号 / 259 位发言人**。
 
 | 项 | 值 |
 |---|---|
-| 原始数据 | `data/group/dingcheng1-raw.jsonl`（每行一条发言） |
+| 覆盖群 | 鼎盛群2023-3、鼎盛2024-1、鼎盛①、航展拍摄交流群鼎盛④、鼎盛④群备份群、鼎盛南京 |
+| 原始数据 | `data/group/military-all.jsonl`（每行一条发言） |
 | 人工要点 | `data/group/curated-notes.json`（按型号写的一两句话概括） |
 | 成品文档 | `digests/group-dingcheng1.md` |
 | 抽取脚本 | `scripts/group_extract.py` |
 | 生成脚本 | `scripts/group_digest.py` |
 
-字段：`id / source / date / speaker / categories / equipment / kind / text`。
+字段：`id / source / date / speaker / chat / categories / equipment / kind / text`。
 `categories` 取值 飞行器·军舰·导弹·坦克装甲车·无人装备；一条发言可命中多个型号。
 
 与论坛那套的区别，用之前必须知道：
 
 - 论坛是**主帖标题**，群聊是**对话碎片**，后者更碎、更情绪化、更像传闻。
-- 群聊里同一个型号可能只是被顺口提一句，`equipment` 命中不等于在讨论它。
+- 群里同一个型号可能只是被顺口提一句，`equipment` 命中不等于在讨论它。
 - 群里转述的「专家说法」「外媒报道」几乎都没给原始出处，可信度按 **D（明显推测）** 看待。
+- 抽取是正则匹配，图片消息的 `aeskey` 十六进制串、系统提示、抖音链接里的长数字
+  都曾造成误命中，已在脚本里加边界与排除规则；新增型号时注意同样问题。
 
-查询方式（没有正则可用的 `query.py`，直接 grep 更快）：
+查询（直接 grep 最快）：
 
 ```bash
-grep -i "歼-35" data/group/dingcheng1-raw.jsonl | head
-grep "2026-11" data/group/dingcheng1-raw.jsonl | grep "无人机" | wc -l
+grep -i "歼-35" data/group/military-all.jsonl | head
+grep "2026-11" data/group/military-all.jsonl | grep "无人机" | wc -l
 ```
 
 重新生成（改了 `curated-notes.json` 之后）：
 
 ```bash
-python3 scripts/group_extract.py <群聊导出.jsonl> data/group/dingcheng1-raw.jsonl
+python3 scripts/group_extract.py <群聊导出.jsonl> data/group/military-all.jsonl --since 2023-12-02
 python3 scripts/group_digest.py
 ```
 

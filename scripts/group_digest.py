@@ -30,9 +30,9 @@ def load_jsonl(p: Path) -> list[dict]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default=str(SKILL / "data/group/dingcheng1-raw.jsonl"))
-    ap.add_argument("--title", default="鼎盛①群")
-    ap.add_argument("--source-file", default="data/group/dingcheng1-raw.jsonl")
+    ap.add_argument("--src", default=str(SKILL / "data/group/military-all.jsonl"))
+    ap.add_argument("--title", default="鼎盛系军事群")
+    ap.add_argument("--source-file", default="data/group/military-all.jsonl")
     args = ap.parse_args()
 
     rows = load_jsonl(Path(args.src))
@@ -79,6 +79,8 @@ def main():
     w("")
     w("类别分布（可重叠）：" + " · ".join(f"{c} {cat_count[c]}"
                                         for c in CAT_ORDER if cat_count[c]) + "\n")
+    chat_cnt = collections.Counter(r.get("chat", "") for r in rows)
+    w("覆盖群聊：" + " · ".join(f"{k} {v}" for k, v in chat_cnt.most_common()) + "\n")
     w("按月：" + " · ".join(f"{m} {n}" for m, n in sorted(months.items())) + "\n")
 
     eq2cat = {}

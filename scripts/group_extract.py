@@ -35,11 +35,11 @@ EQUIP = {
     "福建舰": r"福建舰|003型|003舰",
     "山东舰": r"山东舰",
     "辽宁舰": r"辽宁舰",
-    "076两栖舰": r"076(?!\d)",
-    "075两栖舰": r"075(?!\d)",
-    "055驱逐舰": r"055(?!\d)|055型",
-    "052D驱逐舰": r"052D|052型",
-    "054A/B护卫舰": r"054[A-Z]?",
+    "076两栖舰": r"(?<!\d)076(?!\d)",
+    "075两栖舰": r"(?<!\d)075(?!\d)",
+    "055驱逐舰": r"(?<!\d)055(?!\d)|055型",
+    "052D驱逐舰": r"(?<!\d)052D|052型",
+    "054A/B护卫舰": r"(?<!\d)054[A-Z]?(?!\d)",
     "核潜艇": r"核潜艇|攻击核潜|弹道导弹核潜|战略核潜",
     "潜艇": r"潜艇|常规潜艇|AIP",
     "补给舰": r"补给舰|综合补给",
@@ -58,9 +58,9 @@ EQUIP = {
     "霹雳-17": r"霹雳[-]?17|PL[-]?17",
     "高超音速武器": r"高超音速|高超",
     # 陆军
-    "99A坦克": r"99A",
-    "15式坦克": r"15式",
-    "远火": r"远火|PHL[-]?\d+|火箭炮",
+    "99A坦克": r"(?<!\d)99A(?!\d)",
+    "15式坦克": r"15式坦克|ZTQ-15",
+    "远火": r"远火|远箱火|PHL[-]?\d+",
     "自行火炮": r"自行火炮|自行榴|155炮|双35",
     # 无人与新型
     "无人机": r"无人机",
@@ -81,7 +81,8 @@ COMPILED = {k: re.compile(v, re.I) for k, v in EQUIP.items()}
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src"); ap.add_argument("dst")
-    ap.add_argument("--source", default="鼎盛①群")
+    ap.add_argument("--source", default="鼎盛系军事群")
+    ap.add_argument("--since", default="", help="只保留该日期之后的发言，如 2023-12-02")
     args = ap.parse_args()
     kept = 0; total = 0
     out = []
@@ -92,20 +93,34 @@ def main():
             try: r = json.loads(line)
             except Exception: continue
             total += 1
-            body = (r.get("body") or "").strip()
+            body = (r.get("body") or r.get("text") or "").strip()
             if len(body) < 6 or "不支持展示" in body: continue
+            # 图片/文件消息的 aeskey 十六进制串会把 "055"、"99A" 之类误命中：
+            # 只保留可提取的标题，其余整条丢弃
+            if "<sysmsg" in body or "sysmsgtemplate" in body:
+                continue
+            body = re.sub(r"^[A-Za-z0-9_\-@.]{3,64}:\n", "", body, count=1)
+            if "aeskey=" in body or "<img" in body or "<msg>" in body:
+                m = re.search(r"<title>(.*?)</title>", body, re.S)
+                body = re.sub(r"<!\[CDATA\[|\]\]>", "", m.group(1)).strip() if m else ""
+                if not body: continue
             hits = [k for k, rx in COMPILED.items() if rx.search(body)]
             if not hits: continue
             ts = r.get("time") or 0
+            if args.since and ts:
+                if datetime.datetime.fromtimestamp(ts).strftime("%Y-%m-%d") < args.since:
+                    continue
             date = datetime.datetime.fromtimestamp(ts).strftime("%Y-%m-%d") if ts else ""
+            chat = r.get("chat_name") or r.get("chat") or ""
             rec = {
                 "id": hashlib.md5(f"{r.get('name')}{ts}{body[:40]}".encode()).hexdigest()[:12],
                 "source": args.source,
                 "date": date,
-                "speaker": r.get("name") or "",
+                "speaker": r.get("name") or r.get("sender_name") or "",
                 "categories": sorted({EQ2CAT.get(h, "其他") for h in hits}),
                 "equipment": hits,
                 "kind": r.get("kind") or "text",
+                "chat": chat,
                 "text": body[:400],
             }
             out.append(rec); kept += 1
