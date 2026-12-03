@@ -100,6 +100,28 @@ python3 scripts/group_digest.py
 
 群聊数据需要先从微信本地库解密导出，流程见 `references/group-source.md`。
 
+## 近三天快照
+
+`digests/recent-2026-12-01_03.md` 是一次全量增量的样本：鼎盛论坛军事天地
+2026-12-01 ~ 12-03 的**全部 232 条新帖**逐帖抓正文（232/232 成功，无失败），
+加上同期军事群聊，按主题写成八节。配套数据在 `data/forum/recent-2026-12-01_03.jsonl`
+（每条含 tid、日期、标题、作者、装备命中、正文 1500 字内）。
+
+这三天的主轴是珠海航展布展：055 183「珠海舰」、歼-20A 首次参展、歼-35AE、
+歼-15T、直-20 五个改型、FH-97A 与翼龙-X、VT-4B 三套反无人机手段、
+HQ-9B/C 混装、054B 第七艘。
+
+**重抓同一窗口的做法**（论坛列表页不显示时间，只能逐帖确认）：
+
+```bash
+python3 /root/workspace/forum_recent.py 3          # 抓近 3 天新帖清单（tid + 日期）
+python3 /root/workspace/fetch_recent3d.py          # 逐帖抓正文 → forum_recent_bodies.jsonl
+```
+
+`forum_recent.py` 按 `filter=dateline&orderby=dateline` 排序，再逐帖读「发表于」
+时间，遇到早于 cutoff 的帖子就停；单帖间隔 0.35 秒。群聊侧用
+`scripts/group_extract.py` 加 `--since` 过滤导出文件即可。
+
 ## 怎么用
 
 ### 1. 检索
