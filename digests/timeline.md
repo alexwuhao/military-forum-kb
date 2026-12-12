@@ -734,7 +734,7 @@
 - 2026-11-8  [AI算力尽头是电力：美国科技巨头拆波音客机发动机造发电厂](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1345589)
 - 2026-11-9  [歼-20采用野兽模式，能挂载14枚霹雳-15？](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1345710)
 
-## 2026-12（87 条）
+## 2026-12（89 条）
 - 2026-12-01 [俄IL-76运来Mi-171Sh展示机，配置高得惊人](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347238)
 - 2026-12-01 [朝鲜空军全家福还差预警机 空空导弹都有我们的影子](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347240)
 - 2026-12-01 [俄空天军新型加油机伊尔-78M-90A照片曝光](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347242)
@@ -749,6 +749,7 @@
 - 2026-12-01 [第十六届中国航展参展的彩虹7无人机](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347314)
 - 2026-12-01 [第二批次的055最后四艘使用181-184舷号，其中的181、182舰可能入列东海舰队，183、184舰或会入列南海舰队。](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347317)
 - 2026-12-01 [装备WS-10H海太行发动机的歼-15T服役机参展 编号54是第81架](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347320)
+- 2026-12-01 [改进型歼-10CSE挂载能力大涨 还要挂鹰击-21E高超弹不开心](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347283)
 - 2026-12-02 [抵达珠海航展现场的天雷-4导弹发射车：猛士底盘储运发一体](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347328)
 - 2026-12-02 [美第二款协同作战无人机YFQ-42A发射AIM-120空空导弹成功](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347329)
 - 2026-12-02 [英国混合海军90系列大型无人水面舰艇：Type 94无人雷达哨舰前瞻](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347330)
@@ -766,6 +767,7 @@
 - 2026-12-02 [以色列箭-4拦截弹完成首次成功飞行试验 已接近量产](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347396)
 - 2026-12-02 [珠海航展HQ-9B与HQ-9C混合搭载发射车 分层防御配置](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347397)
 - 2026-12-02 [美版“山东猫”，M1301为何能拿到上万辆订单？](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347406)
+- 2026-12-02 [J10CSE机载弹药改良设计目的前瞻：11挂点布局演变与挂载能力分析不开心](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347327)
 - 2026-12-03 [既生瑜，何生亮？VT-4B为啥有了APS之后还得加反无雷达](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347415)
 - 2026-12-03 [歼-10CSE机腹后方挂载霹雳-15的方案，非常简单粗暴](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347417)
 - 2026-12-03 [VT-4用上了炮射无人机，这还是坦克吗？](http://www.top81cn.cn/forum.php?mod=viewthread&tid=1347419)

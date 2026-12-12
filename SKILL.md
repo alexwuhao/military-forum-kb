@@ -56,6 +56,7 @@ license: 数据来自公开论坛，仅供个人研究参考
 | `digests/by-equipment.md` | 658 个型号索引，按出现频次排序 |
 | `digests/timeline.md` | 按月份排列的时间线 |
 | `digests/daily/<日期>.md` | 每日 24 小时新增汇总（按天翻阅、含可信度与链接） |
+| `digests/topic-外销挂架.md` | 专题：外销机挂架（通用挂梁 / 复合挂架 / 多级挂架）+ 挂点承重 + 明确未证实项 |
 
 摘要原始数据在 `work/parts/*.jsonl`（每行一条），可用 `merge_digests.py` 重新生成三份文档：
 
@@ -141,6 +142,8 @@ python3 scripts/query.py "055" --limit 20     # 提高返回条数
 python3 scripts/query.py --category 军舰 --min-replies 40
 python3 scripts/query.py "导弹" --since 2026-06 --sort date
 python3 scripts/query.py --stats              # 看看分布
+
+标题命中不到时先看专题页：`digests/topic-*.md`（目前有「外销挂架」），跨帖汇总比单帖更容易命中。
 python3 scripts/query.py "航母" --json        # 机器可读
 ```
 
